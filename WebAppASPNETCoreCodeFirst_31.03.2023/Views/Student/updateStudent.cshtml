@@ -1,0 +1,36 @@
+﻿@model WebAppCoreMVCCodeFirst._24._03._2023_22.Models.Student
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Update Student";
+    Layout = "~/Views/Shared/_MainLayOutView.cshtml";
+}
+
+<h1>Update Student</h1>
+<br />
+
+<form method="post">
+    @Html.HiddenFor(x => x.StudentdsID)
+
+    <label>Student No</label>
+    @Html.TextBoxFor(x => x.StudentdsNo, new { @class = "form-control" })
+    <br />
+
+    <label>Student Name</label>
+    @Html.TextBoxFor(x => x.StudentdsName, new { @class = "form-control" })
+    <br />
+
+    <label>Student Surname</label>
+    @Html.TextBoxFor(x => x.StudentdsSurname, new { @class = "form-control" })
+    <br />
+
+    <label>Email</label>
+    @Html.TextBoxFor(x => x.EMail, new { @class = "form-control" })
+    <br />
+
+    <label>Department</label>
+    @Html.DropDownListFor(x => x.DeptID, (List<SelectListItem>)ViewBag.Departments, "Select Department", new { @class = "form-control" })
+    <br />
+
+    <button class="btn btn-info">UPDATE</button>
+</form>

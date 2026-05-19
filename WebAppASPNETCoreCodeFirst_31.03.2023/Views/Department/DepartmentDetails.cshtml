@@ -1,0 +1,35 @@
+﻿@model List<WebAppCoreMVCCodeFirst._24._03._2023_22.Models.Student>
+
+@{
+    ViewData["Title"] = "Department Details";
+    Layout = "~/Views/Shared/_MainLayOutView.cshtml";
+}
+
+<h1>Department Details</h1>
+<br />
+
+<h3>Department: @ViewBag.DepartmentName</h3>
+<br />
+
+<table class="table table-bordered">
+    <tr>
+        <th>Student ID</th>
+        <th>Student No</th>
+        <th>Student Name</th>
+        <th>Student Surname</th>
+        <th>Email</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.StudentdsID</td>
+            <td>@item.StudentdsNo</td>
+            <td>@item.StudentdsName</td>
+            <td>@item.StudentdsSurname</td>
+            <td>@item.EMail</td>
+        </tr>
+    }
+</table>
+
+<a href="/Department/Index/" class="btn btn-success">BACK TO DEPARTMENTS</a>

@@ -1,0 +1,42 @@
+﻿@model List<WebAppCoreMVCCodeFirst._24._03._2023_22.Models.Student>
+
+@{
+    ViewData["Title"] = "Students";
+    Layout = "~/Views/Shared/_MainLayOutView.cshtml";
+}
+
+<h1>Students</h1>
+<br />
+
+<table class="table table-bordered">
+    <tr>
+        <th>Student ID</th>
+        <th>Student No</th>
+        <th>Student Name</th>
+        <th>Student Surname</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Delete</th>
+        <th>Update</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.StudentdsID</td>
+            <td>@item.StudentdsNo</td>
+            <td>@item.StudentdsName</td>
+            <td>@item.StudentdsSurname</td>
+            <td>@item.EMail</td>
+            <td>@item.Department?.DeptName</td>
+            <td>
+                <a href="/Student/deleteStudent/@item.StudentdsID" class="btn btn-danger">DELETE</a>
+            </td>
+            <td>
+                <a href="/Student/updateStudent/@item.StudentdsID" class="btn btn-info">UPDATE</a>
+            </td>
+        </tr>
+    }
+</table>
+
+<a href="/Student/newStudent/" class="btn btn-primary">NEW STUDENT</a>
